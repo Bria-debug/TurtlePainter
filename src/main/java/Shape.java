@@ -2,10 +2,16 @@ import java.awt.*;
 
 public abstract class Shape {
 private Turtle turtle;
-private Point point;
+private Point location;
 private Color color;
-private int width;
+private int border;
 
+    public Shape(Turtle turtle, Point location, Color color, int border) {
+        this.turtle = turtle;
+        this.location = location;
+        this.color = color;
+        this.border = border;
+    }
 
     public Turtle getTurtle() {
         return turtle;
@@ -17,11 +23,11 @@ private int width;
     }
 
     public Point getPoint() {
-        return point;
+        return location;
     }
 
     public void setPoint(Point point) {
-        this.point = point;
+        this.location = point;
     }
 
     public Color getColor() {
@@ -32,11 +38,16 @@ private int width;
         this.color = color;
     }
 
-    public int getWidth() {
-        return width;
+    public int getBorder() {
+        return border;
     }
 
-    public void setWidth(int width) {
-        this.width = width;
+    public void setBorder(int border) {
+        this.border = border;
     }
+
+    public abstract void paint();
+
+
+
 }
